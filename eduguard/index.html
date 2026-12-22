@@ -1,0 +1,27 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>EduGuard • School demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#192942;font:16px/1.5 system-ui}main,header{max-width:1040px;margin:auto;padding:20px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header strong{font-size:23px;letter-spacing:-1px}strong span{color:#06786c}small,footer{color:#55647a}nav{justify-content:start;margin:18px 0}button,input,select{font:inherit;padding:10px 15px;border-radius:10px;border:1px solid #dce2ed;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:teal}.on,form button,article button{background:#076b61;color:white;border:none}section,article,form{padding:22px;border-radius:18px;background:white;margin:12px 0;border:1px solid #e0e6ee;overflow-wrap:anywhere}section{background:radial-gradient(circle at 94% 130%,#378782 20%,transparent 20.2%),radial-gradient(circle at 93% 130%,#245969 32%,transparent 32.2%),#163650;color:white;padding:30px}h1,h2,p{margin:6px 0}h1{font-size:clamp(24px,4vw,35px);letter-spacing:-1px}h2{font-size:19px;margin-top:24px}section b{color:#a1ecda;font-size:13px;letter-spacing:2px}em{font:600 13px system-ui;background:#def6ee;color:#066658;padding:6px 10px;border-radius:20px}form{display:grid;gap:12px}label{display:grid;gap:4px;font-size:14px}footer{margin:30px 0;font-size:14px}article p{color:#425771}article button{margin-top:10px}@media(max-width:540px){main{padding-top:0}nav button{flex:1;padding:10px 6px}section{padding:20px}article{padding:16px}}
+</style>
+<header><strong>Edu<span>Guard</span></strong><small>Fictional school demo</small><button onclick="resetDemo()">Reset demo</button></header>
+<main><b>Green Valley School · Class 8A</b><nav id="roles"></nav><div id="panel" aria-live="polite"></div><footer>Sample data only. Changes stay in this tab until refresh or reset. No accounts, camera access or external messages. Please use fictional details.</footer></main>
+<script>
+const views=['Parent','Teacher','Student','Principal'],statusText=['To do','Submitted','Verified'];
+let items,role;
+function resetDemo(){
+items=[['Homework','Mathematics','Solve exercises 1–5 on page 42.','2027-01-08',0],['Homework','Science','Draw a labelled plant cell.','2027-01-09',1],['Homework','English','Write a paragraph about rain.','2027-01-07',2],['Exam','Mathematics','Fractions, decimals and simple equations','2027-01-12',0],['Notice','Parent meeting','Meet the class teacher in Room 8 at 10 am.','2027-01-16',0]];show(0)}
+function safe(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function post(e){e.preventDefault();const f=new FormData(e.target);items.unshift([f.get('kind'),f.get('subject'),f.get('details'),f.get('day'),0]);show(1)}
+function advance(i){items[i][4]++;show(role)}
+function show(r){
+role=r;const hw=items.filter(i=>i[0]=='Homework'),count=n=>hw.filter(i=>i[4]==n).length;
+document.querySelector('#roles').innerHTML=views.map((v,i)=>'<button aria-pressed="'+(i===r)+'" class="'+(i===r?'on':'')+'" onclick="show('+i+')">'+v+'</button>').join('');
+let html='<section><b>'+views[r].toUpperCase()+' VIEW</b><h1>'+['Arjun’s school week','Manage classwork','Hello, Arjun','Class 8A overview'][r]+'</h1>'+count(0)+' to do · '+count(1)+' submitted · '+count(2)+' verified</section>';
+if(r===1)html+='<form onsubmit="post(event)"><b>Share with students and parents</b><label>Type<select name=kind><option>Homework</option><option>Exam</option><option>Notice</option></select></label><label>Subject or title<input required maxlength=70 name=subject value="Science"></label><label>Instructions, syllabus or message<input required maxlength=240 name=details value="Review chapters 3 and 4 on light and sound."></label><label>Due or event date<input required type=date name=day value="2027-01-15"></label><button>Publish to demo class</button></form>';
+html+='<h2>Class updates</h2>';
+items.forEach(([type,title,details,date,state],i)=>{
+let task=type==='Homework',action=task&&((r===2&&state===0)||(r===1&&state===1));
+html+='<article><div class=row><small>'+type+' · '+new Date(date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small>'+(task?'<em>'+statusText[state]+'</em>':'')+'</div><b>'+safe(title)+'</b><p>'+(type==='Exam'?'Syllabus · ':'')+safe(details)+'</p>'+(action?'<button onclick="advance('+i+')">'+(r===2?'Mark as submitted':'Verify completion')+'</button>':'')+'</article>'});
+if(!r)html+='<h2>Family only · sample routine</h2><article><b>Screen time · 1 h 35 min</b><p>Learning apps 55 min · Games 25 min · Videos 15 min</p><p>Breakfast and lunch logged · Dinner pending</p></article>';
+document.querySelector('#panel').innerHTML=html}
+resetDemo()
+</script></html>
