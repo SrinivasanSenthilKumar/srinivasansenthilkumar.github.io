@@ -11,6 +11,17 @@ A responsive, accessible GitHub Pages portfolio showcasing software projects and
 - Keyboard skip link, visible focus, reduced-motion support and SEO metadata
 - No build tooling, dependencies, trackers or API keys
 
+## Public projects
+- [Callscope · Sales Call Analyzer](https://github.com/SrinivasanSenthilKumar/Sales-call-analyzer)
+- [Pagecraft · Website Builder](https://github.com/SrinivasanSenthilKumar/Animation-DSL-Compiler)
+- [Uzhavan Cart](https://github.com/SrinivasanSenthilKumar/uzhavan-marketplace)
+- [EduGuard School](https://github.com/SrinivasanSenthilKumar/EduGuard)
+- [Krikbuzz Live](https://github.com/SrinivasanSenthilKumar/Krikbuzz-Live)
+- [Daily Scheduler](https://github.com/SrinivasanSenthilKumar/DailyScheduler)
+- [Parkline · Parking Slot Management](https://github.com/SrinivasanSenthilKumar/Parking-Slot)
+- [MessBox · Mess Feedback System](https://github.com/SrinivasanSenthilKumar/Mess-Feedback-System)
+- [Snake Game](https://github.com/SrinivasanSenthilKumar/SnakeGame)
+
 ## Project structure
 ```text
 index.html            # Main portfolio
